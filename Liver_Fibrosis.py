@@ -52,7 +52,7 @@ Hypertension = st.selectbox("Hypertension (0=No, 1=Yes):", options=[0, 1], forma
 DM = st.selectbox("DM (0=No, 1=Yes):", options=[0, 1], format_func=lambda x: 'No (0)' if x == 0 else 'Yes (1)')
 
 # Process inputs and make predictions
-feature_values = ["Age", "Gender", "Educational", "Height", "Weight","Waist_circumference", "Hip_circumference", "Hypertension", "DM"]
+feature_values = [Age, Gender, Educational, Height, Weight, Waist_circumference, Hip_circumference, Hypertension, DM]
 features = np.array([feature_values])
 
 if st.button("Predict"):    
