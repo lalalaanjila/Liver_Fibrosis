@@ -15,7 +15,6 @@ Educational_options = {
     2: 'Labor Force (2)'
 }
 
-
 # Define feature names
 feature_names = [    
     "Age", "Gender", "Educational", "Height", "Weight",    
@@ -30,6 +29,9 @@ Age = st.number_input("Age:", min_value=15, max_value=85, value=50)
 
 # Gender: categorical selection
 Gender = st.selectbox("Gender (0=Female, 1=Male):", options=[0, 1], format_func=lambda x: 'Female (0)' if x == 0 else 'Male (1)')
+
+# Educational: categorical selection
+Educational = st.selectbox("Educational:", options=list(Educational_options.keys()), format_func=lambda x: Educational_options[x])
 
 # Height: numerical input
 Height = st.number_input("Height:", min_value=140, max_value=193, value=170) 
@@ -67,19 +69,19 @@ if st.button("Predict"):
     
     if predicted_class == 1:        
          advice = (            
-        f"Our model indicates that you have a high risk of liver fibrosis. "
-        f"The predicted probability of developing significant liver fibrosis is {probability:.1f}%. "
-        "While this is an estimate, it suggests that you may be at considerable risk. "
-        "I recommend consulting a hepatologist or a liver specialist as soon as possible for further evaluation, "
-        "to confirm the diagnosis and discuss appropriate management or treatment options."       
-        )
+           f"Our model indicates that you have a high risk of liver fibrosis. "
+           f"The predicted probability of developing significant liver fibrosis is {probability:.1f}%. "
+           "While this is an estimate, it suggests that you may be at considerable risk. "
+           "I recommend consulting a hepatologist or a liver specialist as soon as possible for further evaluation, "
+           "to confirm the diagnosis and discuss appropriate management or treatment options."       
+           )
     else:        
          advice = (            
-        f"Our model indicates that you have a low risk of liver fibrosis. "
-        f"The predicted probability of not having significant liver fibrosis is {probability:.1f}%. "
-        "However, it is still important to maintain a healthy lifestyle to support liver health. "
-        "Regular monitoring and periodic check-ups are recommended, especially if you have risk factors such as obesity, diabetes, or a history of liver disease."
-        )
+           f"Our model indicates that you have a low risk of liver fibrosis. "
+           f"The predicted probability of not having significant liver fibrosis is {probability:.1f}%. "
+           "However, it is still important to maintain a healthy lifestyle to support liver health. "
+           "Regular monitoring and periodic check-ups are recommended, especially if you have risk factors such as obesity, diabetes, or a history of liver disease."
+           )
     st.write(advice)
 
     # Calculate SHAP values and display force plot    
